@@ -1,0 +1,183 @@
+/* =====================================================================
+   Yogi Industries - global theme
+   Design language: "Haat" (teal lagoon structure + saffron emphasis,
+   awning motif, Bricolage Grotesque + Public Sans).
+   >>> Change colours / fonts / radius ONLY here (the :root block). <<<
+   Breakpoints used everywhere: 1050px, 768px, 480px
+   ===================================================================== */
+:root {
+  --lagoon-950: #082e32;
+  --lagoon-900: #0c4349;
+  --lagoon-800: #0e4b50;
+  --lagoon-700: #11666d;
+  --lagoon-600: #1b7a82;
+  --lagoon-500: #2c8c93;
+  --lagoon-200: #b8d8d8;
+  --lagoon-100: #dcebea;
+  --lagoon-50: #eef5f5;
+
+  --saffron-600: #d98a12;
+  --saffron-500: #f0a22e;
+  --saffron-300: #f7c877;
+  --saffron-100: #fdf0d8;
+
+  --ink: #14262a;
+  --ink-2: #47595d;
+  --ink-3: #6b7f83;
+  --line: #dce5e6;
+  --line-strong: #c3d0d2;
+  --canvas: #f3f6f6;
+  --surface: #ffffff;
+
+  --success: #1d7f55;
+  --success-bg: #e2f3ea;
+  --danger: #bf3a30;
+  --danger-bg: #fbe8e5;
+
+  --wa: #0f9d4a;
+  --wa-dark: #0b7a39;
+
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --shadow-1: 0 1px 2px rgb(12 67 73 / 8%), 0 1px 1px rgb(12 67 73 / 4%);
+  --shadow-2: 0 10px 26px -10px rgb(12 67 73 / 28%), 0 2px 6px rgb(12 67 73 / 8%);
+  --shadow-3: 0 26px 56px -18px rgb(8 46 50 / 42%);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --header-h: 68px;
+  --container: 1240px;
+
+  /* Indic-script fallbacks keep all 8 languages readable */
+  --indic: 'Noto Sans Gujarati', 'Noto Sans Devanagari', 'Noto Sans Malayalam', 'Noto Sans Telugu', 'Noto Sans Tamil', 'Noto Sans Bengali';
+  --font-display: 'Bricolage Grotesque', 'Noto Sans Gujarati', 'Noto Sans Devanagari', 'Noto Sans Malayalam', 'Noto Sans Telugu',
+    'Noto Sans Tamil', 'Noto Sans Bengali', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Public Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', 'Noto Sans Malayalam', 'Noto Sans Telugu',
+    'Noto Sans Tamil', 'Noto Sans Bengali', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  --fs-xs: 0.78rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: 1.75rem;
+  --fs-3xl: 2.25rem;
+}
+
+/* ---------- reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100dvh; background: var(--canvas); color: var(--ink); font-family: var(--font-body);
+  font-size: var(--fs-md); line-height: 1.55; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden;
+}
+body.no-scroll { overflow: hidden; }
+html[lang='gu'] body, html[lang='hi'] body, html[lang='ml'] body, html[lang='te'] body,
+html[lang='ta'] body, html[lang='bn'] body, html[lang='as'] body { line-height: 1.75; }
+
+img, svg { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); font-weight: 700; line-height: 1.15; letter-spacing: -0.015em; color: inherit; }
+h1 { font-size: var(--fs-3xl); }
+h2 { font-size: var(--fs-2xl); }
+h3 { font-size: var(--fs-lg); }
+html[lang='gu'] h1, html[lang='hi'] h1, html[lang='ml'] h1, html[lang='te'] h1, html[lang='ta'] h1, html[lang='bn'] h1, html[lang='as'] h1,
+html[lang='gu'] h2, html[lang='hi'] h2, html[lang='ml'] h2, html[lang='te'] h2, html[lang='ta'] h2, html[lang='bn'] h2, html[lang='as'] h2,
+html[lang='gu'] h3, html[lang='hi'] h3, html[lang='ml'] h3, html[lang='te'] h3, html[lang='ta'] h3, html[lang='bn'] h3, html[lang='as'] h3 { line-height: 1.4; }
+:focus-visible { outline: 3px solid var(--saffron-500); outline-offset: 2px; border-radius: 6px; }
+::selection { background: var(--saffron-300); color: var(--lagoon-950); }
+main { display: block; min-height: 60vh; }
+main > * { animation: page-in 0.45s var(--ease) both; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- layout ---------- */
+.container { width: min(var(--container), 100% - 48px); margin-inline: auto; }
+.section { padding: 72px 0; }
+.section--tint { background: var(--lagoon-50); }
+.section--white { background: var(--surface); }
+
+.section-head { text-align: center; max-width: 640px; margin: 0 auto 40px; }
+.section-head h2 { font-size: clamp(1.65rem, 3.6vw, 2.3rem); font-weight: 800; color: var(--lagoon-900); }
+.section-head p { color: var(--ink-2); margin-top: 10px; }
+.section-head::after { content: ''; display: block; width: 56px; height: 4px; border-radius: 4px; margin: 16px auto 0; background: var(--saffron-500); }
+.eyebrow { display: inline-block; font-weight: 700; font-size: var(--fs-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--saffron-600); margin-bottom: 8px; }
+
+/* ---------- buttons (Haat style: 10px radius, 44px tall) ---------- */
+.btn {
+  --btn-bg: var(--lagoon-800); --btn-fg: #fff; --btn-hover: var(--lagoon-700);
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 20px;
+  border: 1.5px solid transparent; border-radius: var(--radius); background: var(--btn-bg); color: var(--btn-fg);
+  font-weight: 600; font-size: 0.95rem; line-height: 1.2; text-align: center; cursor: pointer; white-space: nowrap;
+  transition: background-color 0.18s, color 0.18s, border-color 0.18s, transform 0.18s var(--ease), box-shadow 0.18s;
+}
+.btn:hover { background: var(--btn-hover); transform: translateY(-1px); box-shadow: var(--shadow-2); }
+.btn:active { transform: translateY(0) scale(0.98); }
+.btn--primary { --btn-bg: var(--lagoon-800); --btn-hover: var(--lagoon-700); }
+.btn--accent { --btn-bg: var(--saffron-500); --btn-fg: var(--lagoon-950); --btn-hover: var(--saffron-300); }
+.btn--wa { --btn-bg: var(--wa); --btn-hover: var(--wa-dark); }
+.btn--ghost { --btn-bg: transparent; --btn-fg: var(--lagoon-800); --btn-hover: var(--lagoon-50); border-color: var(--line-strong); }
+.btn--ghost:hover { border-color: var(--lagoon-700); box-shadow: none; }
+.btn--light { --btn-bg: #fff; --btn-fg: var(--lagoon-900); --btn-hover: var(--saffron-100); }
+.btn--outline-light { --btn-bg: transparent; --btn-fg: #fff; --btn-hover: rgb(255 255 255 / 14%); border-color: rgb(255 255 255 / 55%); }
+.btn--block { width: 100%; }
+.btn--lg { min-height: 50px; padding: 12px 26px; font-size: 1rem; }
+.btn.is-done { --btn-bg: var(--success); --btn-hover: var(--success); --btn-fg: #fff; border-color: var(--success); }
+
+/* ---------- forms ---------- */
+.field { display: grid; gap: 6px; }
+.field > span { font-weight: 600; font-size: var(--fs-sm); color: var(--ink); }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 44px; padding: 10px 14px; border: 1.5px solid var(--line-strong); border-radius: var(--radius);
+  background: var(--surface); font: inherit; color: var(--ink); transition: border-color 0.15s, box-shadow 0.15s;
+}
+.field textarea { resize: vertical; min-height: 120px; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--lagoon-600); box-shadow: 0 0 0 4px var(--lagoon-100); }
+.field .invalid { border-color: var(--danger); background: var(--danger-bg); }
+.err { color: var(--danger); font-weight: 600; font-size: var(--fs-xs); }
+
+/* ---------- cards / grids ---------- */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-1); }
+.grid { display: grid; gap: 22px; }
+.grid--products { grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); }
+
+/* ---------- the awning: Haat's one decorative motif ---------- */
+.awning {
+  height: 24px; background: repeating-linear-gradient(90deg, var(--saffron-500) 0 28px, #fff4dd 28px 56px);
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% 8px no-repeat, radial-gradient(circle at 14px 8px, #000 13.5px, #0000 14px) 0 0 / 28px 100% repeat-x;
+  mask: linear-gradient(#000 0 0) top / 100% 8px no-repeat, radial-gradient(circle at 14px 8px, #000 13.5px, #0000 14px) 0 0 / 28px 100% repeat-x;
+}
+
+/* ---------- motion ---------- */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); transition-delay: var(--reveal-delay, 0ms); }
+.reveal.in { opacity: 1; transform: none; }
+@keyframes page-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: translateY(-6px) scale(0.97); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 1050px) { .section { padding: 60px 0; } }
+@media (max-width: 768px) {
+  h1 { font-size: var(--fs-2xl); }
+  h2 { font-size: var(--fs-xl); }
+  .container { width: min(var(--container), 100% - 40px); }
+  .grid--products { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .section { padding: 52px 0; }
+}
+@media (max-width: 640px) { .grid--products { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+@media (max-width: 480px) {
+  .container { width: calc(100% - 32px); }
+  .section { padding: 42px 0; }
+  .section-head { margin-bottom: 28px; }
+  .btn { padding: 10px 16px; }
+}
+@media (max-width: 340px) { .grid--products { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}

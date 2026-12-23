@@ -1,0 +1,81 @@
+:host { display: block; position: sticky; top: 0; z-index: 200; }
+.nav { position: relative; z-index: 2; background: rgb(255 255 255 / 88%); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid var(--line); transition: box-shadow 0.25s; }
+.nav.scrolled { box-shadow: var(--shadow-2); }
+.nav__bar { display: flex; align-items: center; gap: 20px; height: var(--header-h); }
+.nav__logo { display: block; flex: none; }
+.nav__logo img { height: 38px; width: auto; }
+
+.nav__links { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.nav__links a { position: relative; padding: 8px 14px; font-weight: 600; font-size: 0.95rem; color: var(--ink-2); transition: color 0.2s; }
+.nav__links a::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 2px; height: 3px; border-radius: 3px; background: var(--saffron-500);
+  transform: scaleX(0); transform-origin: left; transition: transform 0.3s var(--ease); }
+.nav__links a:hover, .nav__links a.active { color: var(--lagoon-800); }
+.nav__links a:hover::after, .nav__links a.active::after { transform: scaleX(1); }
+
+.nav__actions { display: flex; align-items: center; gap: 10px; }
+.nav__phone { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--lagoon-900); padding: 8px 12px; border-radius: var(--radius); white-space: nowrap; transition: background-color 0.2s; }
+.nav__phone app-icon { color: var(--saffron-600); }
+.nav__phone:hover { background: var(--lagoon-50); }
+.nav__wa { min-height: 40px; padding: 8px 16px; font-size: 0.9rem; }
+
+.lang { position: relative; }
+.lang__btn { display: inline-flex; align-items: center; gap: 6px; height: 42px; padding: 0 12px; border-radius: var(--radius); background: var(--surface);
+  border: 1.5px solid var(--line-strong); font-weight: 600; font-size: 0.9rem; transition: border-color 0.2s, box-shadow 0.2s; }
+.lang__btn:hover, .lang__btn[aria-expanded='true'] { border-color: var(--lagoon-600); box-shadow: 0 0 0 3px var(--lagoon-100); }
+.lang__btn app-icon { color: var(--lagoon-700); }
+.lang__short { display: none; }
+.lang__chev { width: 1em; height: 1em; }
+.lang__menu { position: absolute; right: 0; top: calc(100% + 10px); min-width: 190px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-3); padding: 6px; animation: pop 0.18s var(--ease); z-index: 5; }
+.lang__menu button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 0; background: transparent;
+  border-radius: var(--radius); text-align: left; font-weight: 600; }
+.lang__menu button:hover { background: var(--lagoon-50); }
+.lang__menu button.active { background: var(--saffron-100); color: var(--lagoon-900); }
+
+.nav__cart { position: relative; display: grid; place-items: center; width: 42px; height: 42px; border-radius: var(--radius); background: var(--lagoon-50); color: var(--lagoon-800);
+  transition: transform 0.2s var(--ease), background-color 0.2s; }
+.nav__cart:hover { background: var(--lagoon-100); transform: translateY(-1px); }
+.nav__cart app-icon { width: 22px; height: 22px; }
+.badge { position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--saffron-500); color: var(--lagoon-950);
+  font-size: 0.72rem; font-weight: 800; display: grid; place-items: center; border: 2px solid #fff; animation: bump 0.4s var(--ease-spring); }
+.badge--inline { position: static; display: inline-grid; margin-left: 8px; border: 0; }
+@keyframes bump { 0% { transform: scale(0.5); } 100% { transform: scale(1); } }
+
+.nav__burger { display: none; width: 42px; height: 42px; border-radius: var(--radius); border: 1.5px solid var(--line-strong); background: var(--surface); place-items: center; color: var(--lagoon-900); }
+.nav__burger app-icon { width: 22px; height: 22px; }
+
+/* mobile drawer: slides in from the left like the Haat shop */
+.drawer { position: fixed; top: 0; left: 0; bottom: 0; z-index: 4; width: min(320px, 86vw); background: var(--surface); box-shadow: var(--shadow-3);
+  transform: translateX(-102%); visibility: hidden; transition: transform 0.35s var(--ease), visibility 0.35s; overflow-y: auto; padding-top: 12px; }
+.drawer.open { transform: none; visibility: visible; }
+.drawer .container { width: 100%; padding: 0 20px; }
+.drawer__top { display: flex; align-items: center; justify-content: space-between; padding: 8px 0 14px; border-bottom: 1px solid var(--line); }
+.drawer__top img { height: 30px; width: auto; }
+.drawer__top button { width: 40px; height: 40px; border-radius: var(--radius); border: 1.5px solid var(--line-strong); background: var(--surface); display: grid; place-items: center; }
+.drawer nav { display: flex; flex-direction: column; padding: 8px 0; }
+.drawer nav a { display: flex; align-items: center; padding: 14px 10px; font-weight: 600; font-size: 1.02rem; border-radius: var(--radius); color: var(--ink-2); border-left: 3px solid transparent; }
+.drawer nav a:hover { background: var(--lagoon-50); }
+.drawer nav a.active { color: var(--lagoon-900); background: var(--saffron-100); border-left-color: var(--saffron-500); }
+.drawer__cta { display: grid; gap: 10px; padding: 14px 0 24px; }
+.scrim { position: fixed; inset: 0; background: rgb(8 46 50 / 55%); z-index: 3; animation: fade 0.25s ease; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+@media (max-width: 1180px) { .nav__phone span { display: none; } .nav__phone { padding: 0; width: 42px; height: 42px; justify-content: center; background: var(--lagoon-50); } }
+@media (max-width: 1050px) {
+  .nav__links, .nav__wa { display: none; }
+  .nav__burger { display: grid; }
+  .nav__actions { margin-left: auto; }
+}
+@media (max-width: 480px) {
+  :host { --header-h: 62px; }
+  .nav__bar { gap: 8px; }
+  .nav__logo img { height: 24px; max-width: 158px; object-fit: contain; }
+  .nav__actions { gap: 6px; }
+  .nav__phone { display: none; }
+  .lang__btn { height: 38px; padding: 0 9px; gap: 4px; }
+  .lang__name, .lang__chev { display: none; }
+  .lang__short { display: inline; }
+  .nav__cart, .nav__burger { width: 38px; height: 38px; }
+  .lang__menu { right: -46px; }
+}
