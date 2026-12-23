@@ -7,8 +7,8 @@
     {
       "id": 1,
       "category": "sev",
-      "price": 4500,
-      "mrp": 5000,
+      "price": 1500,
+      "mrp": 2500,
       "hero": true,
       "images": ["assets/images/sev1a.png", "assets/images/sev1.png"],
       "specs": [
@@ -22,8 +22,8 @@
     {
       "id": 2,
       "category": "sev",
-      "price": 6500,
-      "mrp": 7200,
+      "price": 2000,
+      "mrp": 3000,
       "hero": true,
       "images": ["assets/images/sev2a.png", "assets/images/sev2.png"],
       "specs": [
@@ -36,8 +36,8 @@
     {
       "id": 3,
       "category": "sev",
-      "price": 8500,
-      "mrp": 9500,
+      "price": 3000,
+      "mrp": 5000,
       "hero": true,
       "images": ["assets/images/sev3a.png", "assets/images/sev3.png"],
       "specs": [
@@ -51,7 +51,7 @@
     {
       "id": 4,
       "category": "disc",
-      "price": 1500,
+      "price": 120,
       "images": ["assets/images/disc1.svg", "assets/images/disc2.svg"],
       "specs": [{ "label": "spec.material", "value": "mat.steel", "valueIsKey": true }],
       "features": ["feat.disc1", "feat.disc2", "feat.rust"]
